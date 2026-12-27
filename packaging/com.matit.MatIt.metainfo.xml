@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.matit.MatIt</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>MatIt</name>
+  <summary>Maths-first GPU photo editor and album</summary>
+  <description>
+    <p>
+      MatIt is a lightweight, native photo editor and album for people who want to understand and
+      tune the mathematics behind their edits. It develops Sony RAW, Apple ProRAW DNG and other DNG
+      files in linear light with LibRaw, then renders every adjustment through one OpenGL pipeline
+      for both preview and full-resolution export.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Library with albums, favourites, ratings, search, filters and metadata inspector</li>
+      <li>Non-destructive editing: white balance, exposure, tone, presence, HSL mixer, colour grading, tone curves</li>
+      <li>Detail, noise reduction, grain, vignette, lens distortion, crop and straighten</li>
+      <li>Selectable algorithms for every feature, with explanations, formulas and tunable parameters</li>
+      <li>Batch import, batch copy/paste of edits and full-resolution export to JPEG, PNG, WebP or TIFF</li>
+      <li>GPU accelerated on Intel and AMD with Mesa OpenGL; lightweight GTK4 interface</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.matit.MatIt.desktop</launchable>
+  <provides>
+    <binary>matit</binary>
+  </provides>
+  <categories>
+    <category>Graphics</category>
+    <category>Photography</category>
+  </categories>
+  <url type="homepage">https://github.com/chrngc/MatIt</url>
+  <url type="bugtracker">https://github.com/chrngc/MatIt/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/chrngc/MatIt/main/docs/screenshots/library.jpg</image>
+      <caption>Library, albums and metadata inspector</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/chrngc/MatIt/main/docs/screenshots/develop_algorithm.jpg</image>
+      <caption>Develop with algorithm explanations, formulas and parameters</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/chrngc/MatIt/main/docs/screenshots/develop_color.jpg</image>
+      <caption>Colour mixer and colour grading</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/chrngc/MatIt/main/docs/screenshots/crop_tool.jpg</image>
+      <caption>Crop and straighten tool</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.2.0" date="2026-12-27">
+      <description>
+        <p>First packaged release: library/album, GPU develop pipeline, 20 algorithm engines, batch workflow, export.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

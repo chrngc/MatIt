@@ -1,0 +1,9 @@
+# MatIt runtime dependencies (Python 3.11+)
+# System packages (Fedora): python3-gobject, gtk4, mtdev? -> `sudo dnf install python3-gobject gtk4`
+# GPU drivers: Mesa OpenGL for Intel (mesa-dri-drivers / intel-media) and AMD (mesa-dri-drivers / vulkan-radeon)
+numpy>=1.26
+rawpy>=0.24          # LibRaw: Sony ARW, Apple ProRAW DNG, DNG, other RAW
+Pillow>=10
+PyOpenGL>=3.1        # only gl* entry points; context comes from GTK's GLArea
+exifread>=3.0
+tifffile>=2024.1     # 16-bit TIFF export

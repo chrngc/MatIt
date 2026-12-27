@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Build / packaging
+build/
+dist/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Local app data / test exports
+*.db
+*.db-wal
+*.db-shm
+/exports/
+
+# Packaging build outputs and caches
+.flatpak-builder/
+packaging/build/
+packaging/wheels/
+packaging/build-dir/
+packaging/flatpak-repo/
+packaging/out/
+dist/

@@ -1,0 +1,70 @@
+app-id: com.matit.MatIt
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: matit
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=/mnt
+  - --env=PYOPENGL_PLATFORM=egl
+  - --env=PYTHONNOUSERSITE=1
+modules:
+  - name: python-deps
+    buildsystem: simple
+    build-commands:
+      - python3 unpack_wheels.py . /app/lib/matit-vendor
+    sources:
+      - type: file
+        path: flatpak/unpack_wheels.py
+      - type: file
+        url: https://files.pythonhosted.org/packages/e2/a3/20e34a55c7b225110d3822d07c3cab9e8653d9c179e36783f2ed632a96a7/exifread-3.5.1-py3-none-any.whl
+        sha256: e5426ce2857423ad401e575ea9d159dc97449dc041fb6e61b35109caea72c311
+      - type: file
+        url: https://files.pythonhosted.org/packages/a4/1f/fcdce1061fba2bfb2e9bfda01fbd8132d5f7522a4f7c8e2b2f629d54ee38/numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+        sha256: c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe
+      - type: file
+        url: https://files.pythonhosted.org/packages/1d/f2/1371707ce438ba9a43f9d24089828494ec6f9396e28cd7903aa704dd6306/pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+        sha256: e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d
+      - type: file
+        url: https://files.pythonhosted.org/packages/77/72/1cad445768bc91a4da0f7e52dfaf3acca1af279e7028beb7972cff4d1605/pyopengl-4.0.0-py3-none-any.whl
+        sha256: 0defe8fb3b230d6e29e19c0527825d2a49bef2837be0c5a0b41885e14b05624f
+      - type: file
+        url: https://files.pythonhosted.org/packages/17/93/71a9300e5d4fea13805034524cc949777fe5ee00d486fc6888ea5ad6ded4/rawpy-0.28.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+        sha256: cd0ab6c31acfa5fee003b07cc7d70376e17f23715d968a8bded2cfe6e30f591e
+      - type: file
+        url: https://files.pythonhosted.org/packages/38/c5/fbf5566b31a24cda6c28bf8c9f6daf27f55db9d3b8dfb1877ad06df58861/tifffile-2026.12.12-py3-none-any.whl
+        sha256: 3330e1fcafb4ac7f00f0519195fde10943bd2f35615b6ef3985a79e6ddbb5fb2
+  - name: matit
+    buildsystem: simple
+    build-commands:
+      - install -d /app/share/matit /app/bin
+      - cp -a main.py matit /app/share/matit/
+      - install -Dm755 packaging/flatpak/matit-launcher.sh /app/bin/matit
+      - python3 -c "import shutil,pathlib; [shutil.rmtree(p, ignore_errors=True) for p in pathlib.Path('/app/share/matit').rglob('__pycache__')]"
+      - install -Dm644 packaging/com.matit.MatIt.desktop /app/share/applications/com.matit.MatIt.desktop
+      - install -Dm644 packaging/com.matit.MatIt.metainfo.xml /app/share/metainfo/com.matit.MatIt.metainfo.xml
+      - for s in 64 128 256 512; do install -Dm644 packaging/icons/com.matit.MatIt-$s.png /app/share/icons/hicolor/${s}x${s}/apps/com.matit.MatIt.png; done
+    sources:
+      - type: dir
+        path: ..
+        skip:
+          - .git
+          - docs
+          - tests
+          - packaging/build
+          - packaging/wheels
+          - packaging/build-dir
+          - packaging/flatpak-repo
+          - packaging/out
+          - .flatpak-builder
+          - packaging/flatpak-src
+          - build-dir
+          - repo
+          - __pycache__
+          - '*.pyc'
